@@ -1,0 +1,122 @@
+/* Keep the Garden colors consistent across clocks and controls. */
+:root {
+   color-scheme: dark;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+   background: #171b20;
+   color: #eef0ed;
+   --band-color:  #b8d6ad;
+   --white-color: #f8f3e5;
+   --black-color: #334a40;
+   --track-color: #7d9f76;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e6d193; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.app {
+   width: min(100%, 650px);
+   height: 100dvh;
+   margin: auto;
+   padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) 110px;
+   gap: 8px;
+}
+/* Rotate the shared controls independently of the player clock faces. */
+/* Use the Garden colors for information shared by both players. */
+.shared-rail { position: relative; grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; container-type: size; z-index: 1; background: var(--band-color); border-radius: 10px; }
+.shared-content {
+   position: absolute;
+   top: 0;
+   left: 100%;
+   width: 100cqh;
+   height: 100cqw;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 32px 6px 6px;
+   transform-origin: top left;
+   transform: rotate(90deg);
+}
+/* Center the title above the shared controls when viewed from the right. */
+h1 { position: absolute; top: 3px; left: 50%; transform: translateX(-50%); margin: 0; color: #263b43; font-family: system-ui, sans-serif; font-size: 27px; font-weight: 700; white-space: nowrap; }
+.settings-toggle, .controls button, .apply {
+   border: 1px solid var(--black-color);
+   border-radius: 7px;
+   background: var(--black-color);
+   color: #f3f3eb;
+   padding: 10px 16px;
+   font-size: 12px;
+   font-weight: 700;
+}
+/* Open settings over the clock without changing the players' layout. */
+.settings { position: absolute; top: 100%; left: 0; width: min(100%, 460px); max-height: calc(100vw - 130px); overflow: auto; padding: 16px; border: 1px solid #404947; border-radius: 10px; background: #22292b; }
+.settings > label:first-child { display: block; margin-bottom: 7px; }
+.settings label { color: #c7ceca; font-size: 12px; font-weight: 700; }
+.settings select, .settings input[type='number'] {
+   width: 100%;
+   border: 1px solid #515c59;
+   border-radius: 6px;
+   padding: 10px;
+   background: #171d1e;
+   color: #fff;
+}
+.settings-row { display: flex; gap: 10px; margin: 14px 0; }
+.settings-row label { flex: 1; min-width: 0; }
+.settings-row input { display: block; margin-top: 6px; }
+.layout-option { display: flex; align-items: center; gap: 8px; margin: 15px 0; }
+.layout-option input { accent-color: var(--band-color); }
+.apply { background: var(--band-color); border-color: var(--band-color); color: var(--black-color); }
+.settings-hint, .error { margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: #aab4af; }
+.error { color: #ffb2a8; }
+.error:empty { display: none; }
+.board { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; min-height: 0; gap: 8px; }
+.player {
+   flex: 1;
+   min-height: 0;
+   width: 100%;
+   border: 2px solid transparent;
+   border-radius: 10px;
+   color: var(--black-color);
+   background: var(--white-color);
+   touch-action: manipulation;
+}
+/* Give Black's clock a distinct, readable dark face. */
+.player-two { background: var(--black-color); color: var(--white-color); }
+.player.active { border-color: #f8f5da; box-shadow: inset 0 0 0 2px rgba(255,255,255,.22); }
+/* Keep the active outline visible against White's pale clock face. */
+.player-one.active { border-color: var(--black-color); }
+.player.expired { animation: alarm .55s infinite alternate; }
+.player-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.opposite .player-two .player-content { transform: rotate(180deg); }
+.player-label { font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.turn-label { margin-left: 6px; letter-spacing: .08em; }
+.time { font-size: clamp(60px, 15vw, 100px); font-weight: 600; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
+.moves { font-size: 11px; font-weight: 700; opacity: .7; }
+.middle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+/* Give both players equally scaled bars with a shared starting edge. */
+.time-bars { flex: 1; min-width: 110px; }
+.bar-heading { color: #344c51; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.bars { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.bar-row { display: flex; align-items: center; gap: 8px; color: #344c51; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.bar-row > span { width: 42px; }
+.bar-track { flex: 1; height: 10px; overflow: hidden; border-radius: 5px; background: var(--track-color); }
+.bar-fill { width: 100%; height: 100%; border-radius: inherit; transition: width .15s linear; }
+.bar-two { background: var(--black-color); }
+.bar-one { background: var(--white-color); }
+.status { flex: 0 1 70px; margin: 0; color: #263b43; text-align: center; font-size: 11px; font-weight: 700; }
+/* Keep all shared controls on one line. */
+.controls { display: flex; flex-direction: row; justify-content: center; gap: 6px; }
+.controls button { min-width: 60px; min-height: 40px; padding: 8px; }
+.controls button:first-child { background: var(--white-color); border-color: var(--white-color); color: var(--black-color); }
+/* Give the instructions enough width to wrap at natural phrase boundaries. */
+.footer { flex: 0 0 125px; margin: 0; text-align: center; color: #344c51; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.footer span { padding: 0 5px; }
+@keyframes alarm { to { background: #d66b5f; color: #fff; } }
+@media (prefers-reduced-motion: reduce) {
+   .player.expired { animation: none; background: #d66b5f; color: #fff; }
+}

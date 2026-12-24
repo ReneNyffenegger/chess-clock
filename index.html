@@ -1,0 +1,91 @@
+<!doctype html><!--
+vim: foldmethod=marker foldmarker={,}
+-->
+<html lang='en'>
+<head><!--{-->
+   <meta charset='utf-8'>
+   <meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+   <meta name='theme-color' content='#171b20'>
+   <title>Chess Clock</title>
+
+   <!-- { Favicon: display a compact chess clock in the browser tab. -->
+   <link rel='icon' type='image/svg+xml' href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect x="3" y="11" width="58" height="45" rx="8" fill="%23171b20"/%3E%3Cpath d="M13 11V7h12v4m14 0V7h12v4" fill="none" stroke="%23c9d8bd" stroke-width="4"/%3E%3Ccircle cx="19" cy="33" r="12" fill="%23e6e7d8"/%3E%3Ccircle cx="45" cy="33" r="12" fill="%23454c4a" stroke="%23e6e7d8" stroke-width="2"/%3E%3Cpath d="M19 25v9l5 3" fill="none" stroke="%23171b20" stroke-width="3" stroke-linecap="round"/%3E%3Cpath d="M45 25v9l5 3" fill="none" stroke="%23e6e7d8" stroke-width="3" stroke-linecap="round"/%3E%3C/svg%3E'><!--}-->
+
+   <link rel='stylesheet' href='style.css'>
+   <!-- Load the clock as a module so it can import DOM helpers. -->
+   <script type='module' src='app.js'></script>
+
+</head><!--}-->
+<body><!--{-->
+   <main class='app'>
+
+      <!-- Turn shared information and controls toward the right side of the phone. -->
+      <aside class='shared-rail'>
+       <div class='shared-content'>
+      <h1>Chess Clock</h1>
+
+      <section class='settings' id='settings' hidden aria-label='Clock settings'><!--{-->
+         <label for='preset'>Time control</label>
+
+         <select id='preset'><!--{-->
+            <option value='60,0'>1 min</option>
+            <option value='180,2'>3 min + 2 sec</option>
+            <option value='300,0' selected>5 min</option>
+            <option value='600,0'>10 min</option>
+            <option value='900,10'>15 min + 10 sec</option>
+            <option value='custom'>Custom</option>
+         </select><!--}-->
+
+         <div class='settings-row'><!--{-->
+            <label>Minutes <input id='minutes' type='number' min='0' max='999' step='1' value='5' inputmode='numeric'></label>
+            <label>Seconds <input id='seconds' type='number' min='0' max='59' step='1' value='0' inputmode='numeric'></label>
+            <label>Increment <input id='increment' type='number' min='0' max='999' step='1' value='0' inputmode='numeric'></label>
+         </div><!--}-->
+
+         <label class='layout-option'><input id='opposite' type='checkbox' checked> Face players on opposite sides</label>
+         <button class='apply' id='apply' type='button'>Apply &amp; reset</button>
+         <p class='settings-hint'>Increment is added after each completed move. Applying settings resets the game.</p>
+         <p class='error' id='error' role='alert'></p>
+
+      </section><!--}-->
+
+      <div class='middle'><!--{-->
+         <!-- Align the time bars to make their lengths easy to compare. -->
+         <div class='time-bars'>
+            <div class='bar-heading'>TIME REMAINING</div>
+            <div class='bars' aria-label='Time remaining'>
+               <div class='bar-row'><span>BLACK</span><div class='bar-track'><div class='bar-fill bar-two' id='bar-1'></div></div></div>
+               <div class='bar-row'><span>WHITE</span><div class='bar-track'><div class='bar-fill bar-one' id='bar-0'></div></div></div>
+            </div>
+         </div>
+         <p class='status' id='status' aria-live='polite'></p>
+         <div class='controls'>
+            <button id='start' type='button'>Start game</button>
+            <button id='reset' type='button'>Reset</button>
+            <button class='settings-toggle' id='settings-toggle' type='button' aria-expanded='false' aria-controls='settings'>Settings</button>
+         </div>
+      </div><!--}-->
+      <p class='footer'>BLACK TAPS TO START <span>·</span> TAP YOUR CLOCK AFTER EACH MOVE</p>
+       </div>
+      </aside>
+
+      <!-- Identify each player's clock by chess color. -->
+      <section class='board opposite' id='board' aria-label='Chess clock'>
+         <button class='player player-two' id='player-1' type='button' aria-label='Black clock'><!--{-->
+            <span class='player-content'>
+               <span class='player-label'>BLACK <span class='turn-label' id='turn-1'></span></span>
+               <span class='time' id='time-1'>5:00</span>
+               <span class='moves' id='moves-1'>0 moves</span>
+            </span>
+         </button><!--}-->
+         <button class='player player-one' id='player-0' type='button' aria-label='White clock'><!--{-->
+            <span class='player-content'>
+               <span class='player-label'>WHITE <span class='turn-label' id='turn-0'></span></span>
+               <span class='time' id='time-0'>5:00</span>
+               <span class='moves' id='moves-0'>0 moves</span>
+            </span>
+         </button>
+      </section><!--}-->
+   </main>
+</body><!--}-->
+</html>
